@@ -47,6 +47,7 @@
   .claim:focus-visible,.chip:focus-visible,.modal button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .card .pic{display:block;width:calc(100% + 32px);margin:-16px -16px 4px;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:14px 14px 0 0;border-bottom:1px solid var(--line);padding:10px}
   .card.locked{opacity:.6}
+  .sm{display:inline-block;background:#0038a8;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.04em;border-radius:4px;padding:1px 5px;vertical-align:1px}
   .oos{font-size:12.5px;font-weight:600;color:#a23b3b}
   .badge.lock{color:var(--muted)}
   .card.taken{opacity:.55}
@@ -82,6 +83,7 @@
   <div class="filters">
     <div class="group" id="tierFilters" aria-label="Budget"></div>
     <div class="group" id="catFilters" aria-label="Category"></div>
+    <div class="group" id="storeFilters" aria-label="Store"></div>
   </div>
 </nav>
 
@@ -149,6 +151,12 @@ const ITEMS = [
    why:"Spring mattress with a memory-foam top layer.", url:"https://mandauefoam.ph/products/gala-bed-premium-memory-spring-mattress"},
   {cat:"bed", tier:"t20", name:"Mandaue Foam Gala Bed Premium Latex Spring Mattress (Queen)", price:19440, store:"Mandaue Foam",
    why:"Spring mattress with a latex top layer. Mandaue Foam's top Gala Bed model.", url:"https://mandauefoam.ph/products/gala-bed-premium-latex-spring-mattress"},
+  {cat:"bed", tier:"t20", name:"Our Home Uratex Trill Hybrid Mattress (Queen, 10\")", price:16796, store:"Our Home (SM)", oos:"Out of stock online. Please check an Our Home branch",
+   why:"Plush hybrid with memory foam over pocket springs and a Euro top.", url:"https://ourhome.ph/products/our-home-uratex-trill-hybrid"},
+  {cat:"bed", tier:"t20", name:"Salem Diplomatt Mattress (Queen, 8.5\")", price:22005, store:"Our Home (SM)",
+   why:"Soft-firm spring mattress with a 3-year warranty. Stock varies by branch.", url:"https://ourhome.ph/products/salem-diplomatt-mattress"},
+  {cat:"bed", tier:"t20", name:"Uratex Premium Touch Viscoluxe Mattress (Queen, 11\")", price:26716, store:"Our Home (SM)", oos:"Out of stock online. Please check an Our Home branch",
+   why:"Plush hybrid: pocket springs, memory foam and a cooling Tencel cover, with a 15-year warranty.", url:"https://ourhome.ph/products/uratex-premium-touch-viscoluxe-mattress"},
   {cat:"bed", tier:"t20", name:"Emma Original Hybrid Mattress (Queen)", price:29150, store:"Emma Sleep PH",
    why:"The mattress we'd love most: a medium-firm 25 cm hybrid with five layers and a 10-year warranty.", url:"https://www.emma-sleep.com.ph/products/original-mattress", oos:"Showing as out of stock right now"},
   {cat:"bed", tier:"t30", name:"Our Home Gatwick Bed Frame (Queen)", price:29950, store:"Our Home (SM)",
@@ -169,8 +177,8 @@ const ITEMS = [
    why:"Brighter Mini-LED panel with 144Hz gaming. The U7 line is a regular reviewers' value pick.", url:"https://ansons.ph/product/hisense-55u7q-55in-4k-uhd-miniled-pro-google-tv/", oos:"Out of stock at this store right now"},
   {cat:"tv", tier:"t30", name:"LG OLED B6 55\" (2026)", price:69790, store:"Ansons",
    why:"The most affordable way into OLED: perfect blacks and 4K at up to 144Hz. A good group gift.", url:"https://ansons.ph/product-category/television/lg"},
-  {cat:"tv", tier:"t30", name:"LG OLED evo C6 55\" (2026)", price:73790, store:"Ansons",
-   why:"The premium pick, with perfect blacks and a 2-year warranty. Best as a group gift.", url:"https://ansons.ph/product/2026-model-55in-lg-oled-evo-ai-4k-smart-tv-oled55c6psa/"},
+  {cat:"tv", tier:"t30", name:"LG OLED evo C6 55\" (2026)", price:74990, store:"SM Appliance",
+   why:"The premium pick, with perfect blacks and a 2-year warranty. Best as a group gift.", url:"https://www.smappliance.com/products/oled55c6psa-lg-55-oled-evo-4k-ai-smart-tv"},
 
   // ---- Sofa ----
   {cat:"sofa", tier:"t10", name:"Our Home Seiv 2-Seater Sofa", price:11985, store:"Our Home (SM)",
@@ -223,30 +231,36 @@ const ITEMS = [
    why:"The classic wedding gift. Lasts for decades. Great as a group gift.", url:"https://rustans.com/collections/kitchenaid"},
 
   // ---- Refrigerator ----
-  {cat:"ref", tier:"t20", name:"Samsung RT20FARVDSA 7.4 cu.ft. Two-Door Inverter Refrigerator", price:17995, store:"Abenson",
-   why:"Compact no-frost inverter fridge from a big brand. The most affordable good option.", url:"https://www.abenson.com/home-appliances/refrigerator/category/inverter-refrigerators-2/refrigerator-type/two-door.html"},
-  {cat:"ref", tier:"t20", name:"Panasonic NR-BP272VD 9.5 cu.ft. Two-Door Inverter Refrigerator", price:22999, store:"Ansons",
-   why:"No-frost inverter with Econavi sensors, and more room for the price. Our value pick.", url:"https://ansons.ph/product/panasonic-nr-bp272vd-9-5-cu-ft-two-door-refrigerator/"},
-  {cat:"ref", tier:"t20", name:"LG RVT-B093BS 9.3 cu.ft. Two-Door Inverter Refrigerator", price:23995, store:"Abenson",
-   why:"No-frost top-freezer fridge with LG's inverter compressor.", url:"https://www.abenson.com/home-appliances/refrigerator/category/inverter-refrigerators-2/refrigerator-type/two-door.html"},
+  {cat:"ref", tier:"t20", name:"Samsung RT20FARVDSA 7.4 cu.ft. Two-Door Inverter Refrigerator", price:19295, store:"SM Appliance",
+   why:"Compact no-frost inverter fridge from a big brand. The most affordable good option.", url:"https://www.smappliance.com/products/rt20farvdsa-7-2cuft-samsung-ref"},
+  {cat:"ref", tier:"t20", name:"Panasonic NR-BP272VD 9.5 cu.ft. Two-Door Inverter Refrigerator", price:25295, store:"SM Appliance",
+   why:"No-frost inverter with Econavi sensors, and more room for the price. Our value pick.", url:"https://www.smappliance.com/products/nr-bp272vd-9-5cuft-panasonic-inverter-ref-deluxe"},
+  {id:"lg-rvt-b093bs-9-3-cu-ft-two-door-inverter-refrigerator", cat:"ref", tier:"t20", name:"LG RVT-B093MC 9.3 cu.ft. Two-Door Inverter Refrigerator", price:20350, store:"SM Appliance",
+   why:"No-frost top-freezer fridge with LG's inverter compressor. Photo shows the same model in another finish.", url:"https://www.smappliance.com/products/rvt-b093mc-9-3cuft-lg-tmnf-inv-ref"},
   {cat:"ref", tier:"t20", name:"Sharp SJ-FTS13BVS-DS 12.7 cu.ft. Two-Door Inverter Refrigerator", price:27998, store:"Abenson",
    why:"The roomiest pick under ₱30k, with Sharp's J-Tech inverter.", url:"https://www.abenson.com/home-appliances/refrigerator/inverter-refrigerators/refrigerator-type/two-door.html"},
   {cat:"ref", tier:"t30", name:"Panasonic NR-BV360GKPH 11.3 cu.ft. Bottom-Freezer Inverter Refrigerator", price:31998, store:"Abenson",
    why:"Freezer at the bottom, so fresh food sits at eye level. No-frost inverter.", url:"https://www.abenson.com/home-appliances/refrigerator/product-brand/panasonic-samsung.html"},
   {cat:"ref", tier:"t30", name:"Samsung RT42CG6442B1TC 14.7 cu.ft. Two-Door Inverter Refrigerator", price:34998, store:"Abenson",
    why:"Large family-size fridge with a digital inverter. Room to grow into.", url:"https://www.abenson.com/home-appliances/refrigerator/inverter-refrigerators/refrigerator-inverter-technology/inverter.html"},
-  {cat:"ref", tier:"t30", name:"LG RVS-B200LS 20 cu.ft. Side-by-Side Inverter Refrigerator", price:39998, store:"Abenson",
-   why:"Full side-by-side at an unusually low price. A good group gift.", url:"https://home.abenson.com/home-appliances/refrigerator/category/side-by-side-refrigerators.html"},
+  {id:"lg-rvs-b200ls-20-cu-ft-side-by-side-inverter-refrigerator", cat:"ref", tier:"t30", name:"LG RVS-B200MC 20 cu.ft. Side-by-Side Inverter Refrigerator", price:42250, store:"SM Appliance",
+   why:"Full side-by-side inverter fridge. A good group gift. Photo shows the same model in another finish.", url:"https://www.smappliance.com/products/rvs-b200mc-20cuft-lg-side-by-side-inverter-ref"},
 
   // ---- Aircon (split type) ----
   {cat:"aircon", tier:"t20", name:"Midea Chione MSCH-10CRFN8 1HP Full DC Inverter Split-Type Aircon", price:27998, store:"Abenson",
    why:"Full DC inverter with humidity control and fast cooling, for a bedroom.", url:"https://home.abenson.com/aircon/split-type/product-brand/midea.html"},
   {cat:"aircon", tier:"t20", name:"Midea Chione MSCH-13CRFN8 1.5HP Full DC Inverter Split-Type Aircon", price:29998, store:"Abenson",
    why:"The 1.5HP version for a larger room, still just under ₱30k.", url:"https://home.abenson.com/aircon/split-type/product-brand/midea.html"},
-  {cat:"aircon", tier:"t20", name:"TCL TAC10CSD/KEI2 1HP Inverter Split-Type Aircon", price:29945, store:"Robinsons Appliances",
-   why:"1HP inverter split for a bedroom, from a mainstream brand.", url:"https://robinsonsappliances.com.ph/collections/split-type-airconditioner"},
-  {cat:"aircon", tier:"t30", name:"TCL TAC13CSD/KEI2 1.5HP Full DC Inverter Split-Type Aircon", price:32145, store:"Robinsons Appliances",
-   why:"1.5HP full DC inverter for only a little more than the 1HP.", url:"https://robinsonsappliances.com.ph/collections/split-type-airconditioner"},
+  {cat:"aircon", tier:"t20", name:"TCL TAC10CSD/KEI2 1HP Inverter Split-Type Aircon", price:19995, store:"SM Appliance",
+   why:"1HP full DC inverter split for a bedroom. The lowest-priced aircon on our list.", url:"https://www.smappliance.com/products/tac-10csd-kei2-tcl-1hp-ai-split-inv-ac-full-dc"},
+  {cat:"aircon", tier:"t20", name:"TCL TAC13CSD/KEI2 1.5HP Full DC Inverter Split-Type Aircon", price:22995, store:"SM Appliance",
+   why:"1.5HP full DC inverter for a larger room, for only a little more than the 1HP.", url:"https://www.smappliance.com/products/tac-13csd-kei2-tcl-1-5hp-ai-split-inv-ac-full-dc"},
+  {cat:"aircon", tier:"t20", name:"Samsung AR70H10D1HWN 1HP Inverter Split-Type Aircon", price:25698, store:"SM Appliance",
+   why:"Samsung 1HP inverter split for a bedroom, on sale at SM Appliance.", url:"https://www.smappliance.com/products/ar70h10d1hwn-xtc-samsung-1hp-inv-split-ac"},
+  {cat:"aircon", tier:"t30", name:"Samsung AR60H13D1FWN 1.5HP Inverter Split-Type Aircon", price:31995, store:"SM Appliance",
+   why:"Samsung 1.5HP inverter split for a larger room.", url:"https://www.smappliance.com/products/ar60h13d1fwn-xtc-samsung-1-5hp-inv-split-ac"},
+  {cat:"aircon", tier:"t30", name:"Daikin Amihan FTKE25BVA 1HP Inverter Split-Type Aircon", price:33210, store:"SM Appliance",
+   why:"Daikin's standard inverter split, the most affordable way into the brand.", url:"https://www.smappliance.com/products/ft-rke25bva-daikin-1hp-std-inv-amihan-split-ac-1"},
   {cat:"aircon", tier:"t30", name:"Samsung WindFree AR13BYHAMWKNTC 1.5HP Inverter Split-Type Aircon", price:33745, store:"Robinsons Appliances",
    why:"WindFree mode cools without a direct blast of cold air. Our top pick.", url:"https://robinsonsappliances.com.ph/collections/split-type-airconditioner"},
   {cat:"aircon", tier:"t30", name:"Daikin D-Smart Queen FTKC25BVAF 1HP Inverter Split-Type Aircon", price:43998, store:"Abenson",
@@ -343,7 +357,8 @@ function lockedBy(item){
   }
   return "";
 }
-let tierSel = "all", catSel = "all";
+let tierSel = "all", catSel = "all", storeSel = "all";
+const isSM = i => /^(SM Appliance|Our Home|SM Store)/.test(i.store);
 let claims = {};            // { itemId: {taken:bool, chips:number} }
 let current = null;         // item being claimed
 
@@ -435,11 +450,12 @@ function render(){
   const catOpts = {all:"All items"}; Object.entries(CATEGORIES).forEach(([k,c])=>catOpts[k]=c.name);
   chips(document.getElementById("catFilters"), catOpts, ()=>catSel, v=>catSel=v);
 
+  chips(document.getElementById("storeFilters"), {all:"All stores", sm:"SM stores only"}, ()=>storeSel, v=>storeSel=v);
   const list = document.getElementById("list"); list.innerHTML="";
   let shown = 0;
   Object.entries(CATEGORIES).forEach(([k,c])=>{
     if(catSel!=="all" && catSel!==k) return;
-    const items = ITEMS.filter(i=>i.cat===k && (tierSel==="all"||i.tier===tierSel)).sort((a,b)=>a.price-b.price);
+    const items = ITEMS.filter(i=>i.cat===k && (tierSel==="all"||i.tier===tierSel) && (storeSel==="all"||isSM(i))).sort((a,b)=>a.price-b.price);
     if(!items.length) return;
     shown += items.length;
     const s = document.createElement("section"); s.className="cat";
@@ -462,7 +478,7 @@ function render(){
       d.innerHTML = (i.img ? `<img class="pic" src="${i.img}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "") + `<span class="tier ${i.tier}">${TIERS[i.tier]}</span>
         <h3>${i.name}</h3>
         <div class="price">${peso(i.price)}</div>
-        <div class="store">${i.store}</div>
+        <div class="store">${i.store}${isSM(i) ? ' <span class="sm">SM</span>' : ""}</div>
         ${i.oos ? `<div class="oos">${i.oos}</div>` : ""}
         <div class="why">${i.why}</div>
         <a class="btn" href="${i.url}" target="_blank" rel="noopener">View at store →</a>
