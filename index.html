@@ -47,6 +47,7 @@
   .claim:focus-visible,.chip:focus-visible,.modal button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .card .pic{display:block;width:calc(100% + 32px);margin:-16px -16px 4px;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:14px 14px 0 0;border-bottom:1px solid var(--line);padding:10px}
   .card.locked{opacity:.6}
+  .oos{font-size:12.5px;font-weight:600;color:#a23b3b}
   .badge.lock{color:var(--muted)}
   .card.taken{opacity:.55}
   .card.taken h3{text-decoration:line-through}
@@ -105,7 +106,7 @@
 </div>
 
 <footer>
-  Prices were checked in November 2026 from each store's site and may change with sales.
+  Prices were last checked on 11 December 2026 from each store's site. They change often with sales and stock, so please check the store page before buying.
   Tap “I'll give this” so two people don't buy the same thing. Once one item of a kind is taken (one TV, one sofa), the similar ones close. Items in the ₱30k &amp; up tier can be shared: tap “Chip in” to join a group gift.
   Changed your mind? Just message Chris or Yumi.
 </footer>
@@ -138,7 +139,7 @@ const ITEMS = [
   // ---- Bed ----
   {cat:"bed", tier:"t5",  name:"Mandaue Foam Kumi Metal Bed Frame (Queen)", price:3955, store:"Mandaue Foam",
    why:"Simple black or white metal frame with a slatted base, so no box spring is needed.", url:"https://mandauefoam.ph/collections/queen-beds"},
-  {cat:"bed", tier:"t10", name:"Mandaue Foam Neytiri Bed Frame (Queen)", price:13125, store:"Mandaue Foam",
+  {cat:"bed", tier:"t20", name:"Mandaue Foam Neytiri Bed Frame (Queen)", price:15715, store:"Mandaue Foam",
    why:"A step up from the metal frame. Mattress not included. Check the 60-inch (queen) size when ordering.", url:"https://mandauefoam.ph/products/neytiri-bed"},
   {cat:"bed", tier:"t10", name:"Mandaue Foam Flex Premium Mattress (Queen, 8\")", price:11115, store:"Mandaue Foam",
    why:"Mandaue Foam's premium all-foam mattress in the 8-inch queen size.", url:"https://mandauefoam.ph/products/flex-premium-mattress"},
@@ -149,40 +150,40 @@ const ITEMS = [
   {cat:"bed", tier:"t20", name:"Mandaue Foam Gala Bed Premium Latex Spring Mattress (Queen)", price:19440, store:"Mandaue Foam",
    why:"Spring mattress with a latex top layer. Mandaue Foam's top Gala Bed model.", url:"https://mandauefoam.ph/products/gala-bed-premium-latex-spring-mattress"},
   {cat:"bed", tier:"t20", name:"Emma Original Hybrid Mattress (Queen)", price:29150, store:"Emma Sleep PH",
-   why:"The mattress we'd love most: a medium-firm 25 cm hybrid with five layers and a 10-year warranty.", url:"https://www.emma-sleep.com.ph/products/original-mattress"},
+   why:"The mattress we'd love most: a medium-firm 25 cm hybrid with five layers and a 10-year warranty.", url:"https://www.emma-sleep.com.ph/products/original-mattress", oos:"Showing as out of stock right now"},
   {cat:"bed", tier:"t30", name:"Our Home Gatwick Bed Frame (Queen)", price:29950, store:"Our Home (SM)",
    why:"Statement frame from SM's furniture line. The mattress is sold separately.", url:"https://ourhome.ph/pages/queen-size-bed-frame-dimensions-guide"},
-  {cat:"bed", tier:"t30", name:"Uratex Premium Touch Sublime Mattress (Queen, 11\")", price:35785, store:"Our Home (SM)",
-   why:"Pocket springs with a memory-foam layer and a cooling Tencel cover. Feels like a hotel bed.", url:"https://ourhome.ph/collections/uratex/products/uratex-premium-touch-sublime-mattress"},
+  {cat:"bed", tier:"t30", name:"Uratex Premium Touch Sublime Mattress (Queen, 11\")", price:35356, store:"Our Home (SM)",
+   why:"Pocket springs with a memory-foam layer and a cooling Tencel cover. Feels like a hotel bed.", url:"https://ourhome.ph/collections/uratex/products/uratex-premium-touch-sublime-mattress", oos:"Out of stock at this store right now"},
 
   // ---- TV ----
-  {cat:"tv", tier:"t10", name:"Xiaomi TV A 2026 — 43\"", price:11699, store:"Xiaomi PH / Shopee",
-   why:"Budget Google TV for a bedroom. Full HD only.", url:"https://www.yugatech.com/television/xiaomi-tv-a-series-2026-price-philippines/"},
-  {cat:"tv", tier:"t20", name:"Xiaomi TV A 2026 — 55\" 4K", price:19699, store:"Xiaomi PH / Shopee",
-   why:"The cheapest good 55\" 4K Google TV right now. It also has a 120Hz game mode.", url:"https://www.yugatech.com/television/xiaomi-tv-a-series-2026-price-philippines/"},
+  {id:"xiaomi-tv-a-2026-43", cat:"tv", tier:"t20", name:"Xiaomi TV A Pro 2026 — 43\"", price:17899, store:"Xiaomi Store PH",
+   why:"4K Google TV in a size that suits a bedroom.", url:"https://xiaomistoreph.com/products/xiaomi-tv-a-pro-2026-copy", img:"https://cdn.shopify.com/s/files/1/0384/9718/9932/files/Xiaomi_TVAProSeries2026-43_WBG_1_13408037-e36a-4662-bacc-df1ee9bee57a.jpg?width=500"},
+  {id:"xiaomi-tv-a-2026-55-4k", cat:"tv", tier:"t20", name:"Xiaomi TV A Pro 2026 — 55\"", price:27902, store:"Xiaomi Store PH",
+   why:"The most affordable 55-inch 4K Google TV on the list.", url:"https://xiaomistoreph.com/products/xiaomi-tv-a-pro-2026-copy-copy", img:"https://cdn.shopify.com/s/files/1/0384/9718/9932/files/Xiaomi_TVAProSeries2026-43_WBG_1_13408037-e36a-4662-bacc-df1ee9bee57a.jpg?width=500"},
   {cat:"tv", tier:"t30", name:"TCL 55C6K 55\" QD-Mini LED Google TV", price:31995, store:"Netcodex / TCL dealers",
-   why:"Mini-LED gives it much higher brightness and contrast. It also has 144Hz and Onkyo speakers. The best value in this tier.", url:"https://netcodex.ph/product/tcl-c6k-55-inch-qd-mini-led-4k-hdr-smart-tv-hva-panel-144hz-dolby-atmos-with-google-tv-and-onkyo-2-1-hi-fi-audio-55c6k/"},
+   why:"Mini-LED gives it much higher brightness and contrast. It also has 144Hz and Onkyo speakers. The best value in this tier.", url:"https://netcodex.ph/product/tcl-c6k-55-inch-qd-mini-led-4k-hdr-smart-tv-hva-panel-144hz-dolby-atmos-with-google-tv-and-onkyo-2-1-hi-fi-audio-55c6k/", oos:"Out of stock at this store right now"},
   {cat:"tv", tier:"t30", name:"Xiaomi TV S Mini LED 2026 — 65\"", price:51990, store:"Xiaomi Store PH",
    why:"A big 65\" Mini-LED screen for movie nights. A good group gift.", url:"https://xiaomistoreph.com/products/xiaomi-tv-s-mini-led-65-2026"},
   {cat:"tv", tier:"t30", name:"Hisense 55U7Q 55\" Mini-LED Pro Google TV", price:42399, store:"Ansons",
-   why:"Brighter Mini-LED panel with 144Hz gaming. The U7 line is a regular reviewers' value pick.", url:"https://ansons.ph/product/hisense-55u7q-55in-4k-uhd-miniled-pro-google-tv/"},
-  {cat:"tv", tier:"t30", name:"LG OLED B6 55\" (2026)", price:56990, store:"Ansons",
+   why:"Brighter Mini-LED panel with 144Hz gaming. The U7 line is a regular reviewers' value pick.", url:"https://ansons.ph/product/hisense-55u7q-55in-4k-uhd-miniled-pro-google-tv/", oos:"Out of stock at this store right now"},
+  {cat:"tv", tier:"t30", name:"LG OLED B6 55\" (2026)", price:69790, store:"Ansons",
    why:"The most affordable way into OLED: perfect blacks and 4K at up to 144Hz. A good group gift.", url:"https://ansons.ph/product-category/television/lg"},
-  {cat:"tv", tier:"t30", name:"LG OLED evo C6 55\" (2026)", price:82490, store:"Ansons",
+  {cat:"tv", tier:"t30", name:"LG OLED evo C6 55\" (2026)", price:73790, store:"Ansons",
    why:"The premium pick, with perfect blacks and a 2-year warranty. Best as a group gift.", url:"https://ansons.ph/product/2026-model-55in-lg-oled-evo-ai-4k-smart-tv-oled55c6psa/"},
 
   // ---- Sofa ----
-  {cat:"sofa", tier:"t10", name:"Our Home Seiv 2-Seater Sofa", price:10485, store:"Our Home (SM)",
-   why:"Clean modern loveseat, on sale from ₱34,950.", url:"https://ourhome.ph/collections/sofas"},
-  {cat:"sofa", tier:"t10", name:"Our Home Seiv 3-Seater Sofa", price:11985, store:"Our Home (SM)",
-   why:"Same line in a 3-seater. Seats one more for very little extra.", url:"https://ourhome.ph/collections/sofas"},
-  {cat:"sofa", tier:"t20", name:"Our Home Colsten Sofabed", price:17999, store:"Our Home (SM)",
+  {cat:"sofa", tier:"t10", name:"Our Home Seiv 2-Seater Sofa", price:11985, store:"Our Home (SM)",
+   why:"Clean modern loveseat, on sale from ₱39,950.", url:"https://ourhome.ph/collections/sofas"},
+  {cat:"sofa", tier:"t10", name:"Our Home Seiv 3-Seater Sofa", price:13485, store:"Our Home (SM)",
+   why:"Same line in a 3-seater. Seats one more for a little extra.", url:"https://ourhome.ph/collections/sofas"},
+  {cat:"sofa", tier:"t20", name:"Our Home Colsten Sofabed", price:19999, store:"Our Home (SM)",
    why:"Converts into a bed, which helps when family visits from Davao or Toronto.", url:"https://ourhome.ph/collections/sofas"},
   {cat:"sofa", tier:"t20", name:"Our Home Carrucci 2-Seater Sofa", price:19960, store:"Our Home (SM)",
-   why:"More tailored look in black.", url:"https://ourhome.ph/collections/sofas"},
-  {cat:"sofa", tier:"t20", name:"Our Home Seiv Sectional Sofa", price:26565, store:"Our Home (SM)",
+   why:"More tailored look in black.", url:"https://ourhome.ph/collections/sofas", oos:"Not listed on the store site right now"},
+  {cat:"sofa", tier:"t30", name:"Our Home Seiv Sectional Sofa", price:38465, store:"Our Home (SM)",
    why:"L-shaped sectional. Room to lie down and watch TV.", url:"https://ourhome.ph/collections/sofas"},
-  {cat:"sofa", tier:"t30", name:"Mandaue Foam Wisteria Sofa Set", price:33650, store:"Mandaue Foam",
+  {cat:"sofa", tier:"t20", name:"Mandaue Foam Wisteria Sofa Set", price:24150, store:"Mandaue Foam",
    why:"Full wooden-frame living room set made from FSC-certified wood, with a 30-day return guarantee.", url:"https://mandauefoam.ph/collections/wooden-sofa-sets"},
   {cat:"sofa", tier:"t5", name:"MUJI Beads Sofa Plain Weave Polyester Cover", price:2490, store:"MUJI Philippines",
    why:"Easy-care cover for the regular MUJI bean bag, in Grey Beige. The bean bag body is a separate gift.", url:"https://www.mujiph.com/product-page/beads-sofa-plain-weave-polyester-cover", img:"images/muji-cover.jpg"},
@@ -196,7 +197,7 @@ const ITEMS = [
   // ---- Dining ----
   {cat:"dining", tier:"t10", name:"Mandaue Foam Elsie 4-Seater Round Dining Set", price:9737, store:"Lazada (Mandaue Foam)",
    why:"Compact round table with 4 chairs. Fits a small dining area.", url:"https://www.lazada.com.ph/trending/Dining-Room-Sets-Top-Deals-This-Month/1639529529"},
-  {cat:"dining", tier:"t20", name:"IKEA VIHALS Table + 6 Chairs", price:17793, store:"IKEA PH",
+  {cat:"dining", tier:"t20", name:"IKEA VIHALS Table + 6 Chairs", price:18993, store:"IKEA PH",
    why:"Minimalist white extendable table with stackable chairs. A full 6-seat set under ₱20k.", url:"https://www.ikea.com/ph/en/p/vihals-vihals-table-and-6-chairs-s09599546"},
   {cat:"dining", tier:"t20", name:"Our Home Fenton 6-Seater Dining Table", price:17950, store:"Our Home (SM)",
    why:"The entry point of Our Home's 6-seater line.", url:"https://ourhome.ph/pages/6-seater-dining-table-dimensions-guide"},
@@ -210,29 +211,29 @@ const ITEMS = [
   // ---- Kitchen ----
   {cat:"kitchen", tier:"t5", name:"Masflex 7-Piece Knife Block Set", price:1600, store:"Lazada (Masflex)",
    why:"Filipino brand. A full set of knives for a new kitchen.", url:"https://brandwiki.lazada.com.ph/masflex/", img:"images/masflex-knife.jpg"},
-  {cat:"kitchen", tier:"t5", name:"IKEA 365+ Cookware Set of 6 (Stainless)", price:1999, store:"IKEA PH",
+  {cat:"kitchen", tier:"t5", name:"IKEA 365+ Cookware Set of 6 (Stainless)", price:2499, store:"IKEA PH",
    why:"Heavy, durable everyday pots at a low price.", url:"https://www.ikea.com/ph/en/p/ikea-365-cookware-set-of-6-stainless-steel-60484330/"},
-  {cat:"kitchen", tier:"t5", name:"IKEA HEMKOMST 7-Piece Cookware Set", price:4999, store:"IKEA PH",
+  {cat:"kitchen", tier:"t10", name:"IKEA HEMKOMST 7-Piece Cookware Set", price:5999, store:"IKEA PH",
    why:"Step-up stainless set with lids.", url:"https://www.ikea.com/ph/en/p/hemkomst-7-piece-cookware-set-stainless-steel-50580105"},
   {cat:"kitchen", tier:"t10", name:"Lodge Enamel Dutch Oven", price:7995, store:"Rustan's",
    why:"For sinigang, caldereta, and bread. PFAS-free enamel cast iron.", url:"https://rustans.com/products/lodge-dutch-oven-enamel"},
   {cat:"kitchen", tier:"t5", name:"Tefal Cook & Shine 6-Piece Set (Rose)", price:4000, store:"Rustan's",
-   why:"Non-stick saucepan with lid, frying pan and wok pan, plus a spatula and ladle, in rose gold. On sale from ₱9,999.", url:"https://rustans.com/products/tefal-cook-shine-set-6-pieces-with-lid-spatula-ladle-rose-1", img:"images/tefal-cook-shine.jpg"},
+   why:"Non-stick saucepan with lid, frying pan and wok pan, plus a spatula and ladle, in rose gold. On sale from ₱9,999.", url:"https://rustans.com/products/tefal-cook-shine-set-6-pieces-with-lid-spatula-ladle-rose-1", img:"images/tefal-cook-shine.jpg", oos:"Sold out at this store right now"},
   {cat:"kitchen", tier:"t30", name:"KitchenAid 6QT Artisan Stand Mixer", price:54995, store:"Rustan's",
    why:"The classic wedding gift. Lasts for decades. Great as a group gift.", url:"https://rustans.com/collections/kitchenaid"},
 
   // ---- Refrigerator ----
   {cat:"ref", tier:"t20", name:"Samsung RT20FARVDSA 7.4 cu.ft. Two-Door Inverter Refrigerator", price:17995, store:"Abenson",
    why:"Compact no-frost inverter fridge from a big brand. The most affordable good option.", url:"https://www.abenson.com/home-appliances/refrigerator/category/inverter-refrigerators-2/refrigerator-type/two-door.html"},
-  {cat:"ref", tier:"t20", name:"Panasonic NR-BP272VD 9.5 cu.ft. Two-Door Inverter Refrigerator", price:18995, store:"Ansons",
+  {cat:"ref", tier:"t20", name:"Panasonic NR-BP272VD 9.5 cu.ft. Two-Door Inverter Refrigerator", price:22999, store:"Ansons",
    why:"No-frost inverter with Econavi sensors, and more room for the price. Our value pick.", url:"https://ansons.ph/product/panasonic-nr-bp272vd-9-5-cu-ft-two-door-refrigerator/"},
   {cat:"ref", tier:"t20", name:"LG RVT-B093BS 9.3 cu.ft. Two-Door Inverter Refrigerator", price:23995, store:"Abenson",
    why:"No-frost top-freezer fridge with LG's inverter compressor.", url:"https://www.abenson.com/home-appliances/refrigerator/category/inverter-refrigerators-2/refrigerator-type/two-door.html"},
   {cat:"ref", tier:"t20", name:"Sharp SJ-FTS13BVS-DS 12.7 cu.ft. Two-Door Inverter Refrigerator", price:27998, store:"Abenson",
    why:"The roomiest pick under ₱30k, with Sharp's J-Tech inverter.", url:"https://www.abenson.com/home-appliances/refrigerator/inverter-refrigerators/refrigerator-type/two-door.html"},
-  {cat:"ref", tier:"t30", name:"Panasonic NR-BV360GKPH 11.3 cu.ft. Bottom-Freezer Inverter Refrigerator", price:30998, store:"Abenson",
+  {cat:"ref", tier:"t30", name:"Panasonic NR-BV360GKPH 11.3 cu.ft. Bottom-Freezer Inverter Refrigerator", price:31998, store:"Abenson",
    why:"Freezer at the bottom, so fresh food sits at eye level. No-frost inverter.", url:"https://www.abenson.com/home-appliances/refrigerator/product-brand/panasonic-samsung.html"},
-  {cat:"ref", tier:"t30", name:"Samsung RT42CG6442B1TC 14.7 cu.ft. Two-Door Inverter Refrigerator", price:37998, store:"Abenson",
+  {cat:"ref", tier:"t30", name:"Samsung RT42CG6442B1TC 14.7 cu.ft. Two-Door Inverter Refrigerator", price:34998, store:"Abenson",
    why:"Large family-size fridge with a digital inverter. Room to grow into.", url:"https://www.abenson.com/home-appliances/refrigerator/inverter-refrigerators/refrigerator-inverter-technology/inverter.html"},
   {cat:"ref", tier:"t30", name:"LG RVS-B200LS 20 cu.ft. Side-by-Side Inverter Refrigerator", price:39998, store:"Abenson",
    why:"Full side-by-side at an unusually low price. A good group gift.", url:"https://home.abenson.com/home-appliances/refrigerator/category/side-by-side-refrigerators.html"},
@@ -242,13 +243,13 @@ const ITEMS = [
    why:"Full DC inverter with humidity control and fast cooling, for a bedroom.", url:"https://home.abenson.com/aircon/split-type/product-brand/midea.html"},
   {cat:"aircon", tier:"t20", name:"Midea Chione MSCH-13CRFN8 1.5HP Full DC Inverter Split-Type Aircon", price:29998, store:"Abenson",
    why:"The 1.5HP version for a larger room, still just under ₱30k.", url:"https://home.abenson.com/aircon/split-type/product-brand/midea.html"},
-  {cat:"aircon", tier:"t30", name:"TCL TAC10CSD/KEI2 1HP Inverter Split-Type Aircon", price:30445, store:"Robinsons Appliances",
+  {cat:"aircon", tier:"t20", name:"TCL TAC10CSD/KEI2 1HP Inverter Split-Type Aircon", price:29945, store:"Robinsons Appliances",
    why:"1HP inverter split for a bedroom, from a mainstream brand.", url:"https://robinsonsappliances.com.ph/collections/split-type-airconditioner"},
-  {cat:"aircon", tier:"t30", name:"TCL TAC13CSD/KEI2 1.5HP Full DC Inverter Split-Type Aircon", price:32645, store:"Robinsons Appliances",
+  {cat:"aircon", tier:"t30", name:"TCL TAC13CSD/KEI2 1.5HP Full DC Inverter Split-Type Aircon", price:32145, store:"Robinsons Appliances",
    why:"1.5HP full DC inverter for only a little more than the 1HP.", url:"https://robinsonsappliances.com.ph/collections/split-type-airconditioner"},
-  {cat:"aircon", tier:"t30", name:"Samsung WindFree AR13BYHAMWKNTC 1.5HP Inverter Split-Type Aircon", price:34245, store:"Robinsons Appliances",
+  {cat:"aircon", tier:"t30", name:"Samsung WindFree AR13BYHAMWKNTC 1.5HP Inverter Split-Type Aircon", price:33745, store:"Robinsons Appliances",
    why:"WindFree mode cools without a direct blast of cold air. Our top pick.", url:"https://robinsonsappliances.com.ph/collections/split-type-airconditioner"},
-  {cat:"aircon", tier:"t30", name:"Daikin D-Smart Queen FTKC25BVAF 1HP Inverter Split-Type Aircon", price:43991, store:"Abenson",
+  {cat:"aircon", tier:"t30", name:"Daikin D-Smart Queen FTKC25BVAF 1HP Inverter Split-Type Aircon", price:43998, store:"Abenson",
    why:"The premium choice, with built-in Wi-Fi. A good group gift.", url:"https://home.abenson.com/aircon/split-type/product-brand/daikin.html"}
 ];
 
@@ -387,7 +388,7 @@ form.addEventListener("submit", async e => {
   await loadClaims();
   if(!current) return;
   const lk = lockedBy(current);
-  if(lk || (current.tier !== "t30" && (claims[current.id]||{}).taken)){
+  if(lk || (claims[current.id]||{}).taken){
     msg.textContent = lk ? "Someone just covered our " + lk + ". Please pick something else!" : "Someone just took this one. Please pick another!";
     msg.className = "msg err"; submitBtn.textContent = "Confirm"; return;
   }
@@ -447,7 +448,7 @@ function render(){
     items.forEach(i=>{
       const c = claims[i.id] || {};
       const isChip = i.tier === "t30";
-      const taken = !isChip && c.taken;
+      const taken = !!c.taken;
       const chips = Number(c.chips) || 0;
       const lock = taken ? "" : lockedBy(i);
       const d=document.createElement("div"); d.className="card" + (taken ? " taken" : "") + (lock ? " locked" : "");
@@ -462,6 +463,7 @@ function render(){
         <h3>${i.name}</h3>
         <div class="price">${peso(i.price)}</div>
         <div class="store">${i.store}</div>
+        ${i.oos ? `<div class="oos">${i.oos}</div>` : ""}
         <div class="why">${i.why}</div>
         <a class="btn" href="${i.url}" target="_blank" rel="noopener">View at store →</a>
         ${action ? `<div class="actions">${action}</div>` : ""}`;
